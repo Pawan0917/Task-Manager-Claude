@@ -1,0 +1,48 @@
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.filter-bar__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Size by content so "Completed" is never squeezed below its text width on narrow screens. */
+.filter-bar__button {
+  flex: 1 1 auto;
+  padding-inline: 0.5rem;
+}
+
+.filter-bar__button:hover {
+  background: var(--color-bg);
+}
+
+.filter-bar__button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+.filter-bar__count {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 600px) {
+  .filter-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filter-bar__button {
+    flex: none;
+    min-width: 6rem;
+    padding-inline: 1rem;
+  }
+}

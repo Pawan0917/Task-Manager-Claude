@@ -4,9 +4,9 @@
 |---|---|
 | Document | verification-report.md |
 | Version | 1.0 |
-| Status | Draft — pending human review |
+| Status | Step 7 review approved (2026-12-10); Section 11 approved separately (2026-12-25). Other content retains its recorded review status. |
 | Date | 2026-12-10 |
-| Build verified | Working tree after Step 7 fixes (see Section 2); not committed |
+| Build verified | Working tree after Step 7 fixes (see Section 2); not committed at that time (2026-12-10) |
 | Inputs | requirements.md v1.0, architecture.md v1.1, design-review.md, impl-plan.md |
 
 ---
@@ -228,6 +228,27 @@ At Gate 5 the browser script was added as `scripts/verify-browser.mjs` (run with
 
 Changes made to the script while moving it, none affecting application code: portable paths, cross-platform process cleanup, exit code 1 on failure, dev-mode timing informational, a network check that counts only http(s) and ws(s) requests (one Edge run had counted the browser's own `edge://` pages), and selection of the `about:blank` tab it launched. Lint, tests (78/78), and build were re-run and are clean.
 
+## 11. Claude Code Lifecycle Hook Verification
+
+Local developer tooling, not application code. This is not a production security certification.
+
+**Configuration and purpose.** `.claude/settings.json` registers two command hooks on matcher `Bash|PowerShell|Edit|Write`. `pre-tool-safety.mjs` (PreToolUse) returns `ask` or `deny`, never `allow`, for risky commands and edits, including shell redirection. `post-tool-audit.mjs` (PostToolUse) logs only timestamp, tool, and outcome to `.claude/audit/`.
+
+**PreToolUse offline tests.** Reported previously; evidence unavailable. No result is claimed.
+
+**PreToolUse live approval: PASS.** On 2026-12-25, `git status --short > hook-approval-test.txt` was requested via PowerShell. The human saw the permission screen and rejected it. The agent observed a hook log record of `ask` (attributed by timing), no completed tool call, and the file unchanged. Prompt display is human-reported.
+
+**PostToolUse live audit.** Records were observed for PowerShell and Edit calls, all `success`, holding only `ts`, `event`, `tool`, `outcome`. The rejected call left no record. Bash, Write, and failure outcomes were not observed.
+
+**Temporary diagnostic logging.** Metadata-only logging (timestamp, tool, decision, error flag) was added under human approval, then removed. The script is again 12553 bytes, `node --check` passes, and no logging code remains. `pre-tool-debug.jsonl` is retained. Both approvals (temporary diagnostic logging and its removal) are recorded in the separate Section 11 approval table dated 2026-12-25.
+
+**Known limitations**
+- The original missing approval prompt is unexplained; no cause is established.
+- The matcher omits `MultiEdit` and `NotebookEdit`, which the script handles, so those tools bypass the hook.
+- By static reading, a redirect to a file named like `nul.txt` is exempted (`\b` after `nul`); untested.
+- `PostToolUseFailure` is not configured, so failed or rejected calls are not audited.
+- The `.gitignore` configuration permits tracking approved agents, skills, hook scripts, and `.claude/settings.json`. Audit logs and local settings remain ignored. Git inclusion must be verified separately.
+
 ---
 
 **Approval (Step 7 review)**
@@ -235,3 +256,11 @@ Changes made to the script while moving it, none affecting application code: por
 | Reviewer | Decision | Date | Comments |
 |---|---|---|---|
 | Pawan | Approve | 2026-12-10 | Verification gaps (Section 8) accepted as known limitations; to be documented in the final artifacts. |
+
+**Approval (Section 11, hook verification; added after the Step 7 approval)**
+
+| Reviewer | Decision | Date | Comments |
+|---|---|---|---|
+| Pawan | Approve | 2026-12-25 | Section 11 "Claude Code Lifecycle Hook Verification" added to this report in the concise wording presented for review. Covers Section 11 only. The Step 7 approval above (2026-12-10) is unchanged and does not cover it. |
+| Pawan | Approve | 2026-12-25 | Temporary metadata-only diagnostic logging in `.claude/hooks/pre-tool-safety.mjs` for hook verification: timestamp, tool name, decision and boolean error only, written under `.claude/audit/`. |
+| Pawan | Approve | 2026-12-25 | Removal of the temporary diagnostic logging after verification. |

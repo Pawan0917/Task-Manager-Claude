@@ -122,6 +122,7 @@ All were reported at the time. Items 1 to 6 were accepted at the gate named.
 | 6 | The plan named no versions; `npm install` resolved React 19, Vite 8, Vitest 5, and ESLint 10 (latest at install time, pinned by the lockfile) | Gate 4a |
 | 7 | Verification fixes V1 to V3: filter button sizing and wrapping in `FilterBar.css`, row wrapping in `TaskItem.css`, empty favicon link in `index.html` | Step 7 |
 | 8 | Component tests are not split per component (O1) | **Open: for Gate 5** |
+| 9 | **FR-4.3 wording deviation.** requirements.md FR-4.3 reads: `The dialog SHALL offer "Confirm" (delete) and "Cancel" actions`. The confirming button in `ConfirmDialog.jsx` is labelled "Delete", not "Confirm". Decision and rationale (Pawan): retain the "Delete" label because it clearly communicates the destructive action and preserves the existing functionality. Wording deviation only: behaviour (FR-4.4, AC-5, AC-6) is unchanged, and FR-4.3 in requirements.md is not amended. | Human decision, Pawan, 2026-12-25 (recorded here only; not in an approval table) |
 
 ## 6. Known Limitations
 

@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document | pr-description.md |
-| Status | **Draft for Gate 5 and Gate 6 review. No commit, push, or pull request exists.** |
-| Repository | `Task Manager App Claude/` (own Git repository, branch `master`, no commits, no remote) |
+| Status | **Draft for Gate 5 and Gate 6 review (2026-12-10). At that date no commit, push, or pull request existed. This describes the repository on 2026-12-10, not its current state or GitHub status.** |
+| Repository | `Task Manager App Claude/` (own Git repository; at 2026-12-10: branch `master`, no commits, no remote) |
 | Date | 2026-12-10 |
 
 ---
@@ -99,11 +99,11 @@ Runtime: `react`, `react-dom`. Dev: `vite`, `@vitejs/plugin-react`, `vitest`, `j
 | State and logic | `src/hooks/useTasks.js`, `src/domain/{task,validation,filters,sorting}.js`, `src/services/storage.js` |
 | Tests | `src/App.test.jsx`, `src/domain/*.test.js` (4), `src/services/storage.test.js`, `src/hooks/useTasks.test.js`, `src/test/setup.js` |
 
-Not included (ignored): `node_modules/`, `dist/`, `.codemie/`, `.claude/`.
+Not included (ignored): `node_modules/`, `dist/`, `.codemie/`, `.claude/audit/`, `.claude/settings.local.json`. `.claude/agents/`, `.claude/skills/`, `.claude/hooks/` and `.claude/settings.json` are eligible for Git tracking (`.gitignore` lines 7-11) but are not in the 43-file list above; including them is a separate human decision.
 
-## Gate 6: proposed commit (not executed)
+## Gate 6: proposed commit (a proposal as of 2026-12-10; not executed then)
 
-Files are staged by name only. The repository root is the project folder, so the earlier home-directory repository is not involved. Branch stays `master`; there is no remote, so nothing is pushed and no pull request is opened.
+Files are staged by name only. The repository root is the project folder, so the earlier home-directory repository is not involved. Branch stays `master`; at 2026-12-10 there was no remote, so nothing was to be pushed and no pull request opened. These steps were proposals from that date, not statements about current GitHub status.
 
 ```
 git add .gitignore README.md architecture.md design-review.md eslint.config.js \
@@ -135,6 +135,6 @@ Decisions made at Gate 5:
 4. **Documents:** all seven process documents are included in the repository.
 5. **Added at Gate 5:** `engines` field, `README.md`, and `scripts/verify-browser.mjs`.
 
-Still open for the final review: whether to commit now, and the commit message above.
+Open as of 2026-12-10: whether to commit now, and the commit message above.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

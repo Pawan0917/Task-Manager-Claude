@@ -1,5 +1,5 @@
 # Task Manager
-
+This implementation was created using Claude Code via CodeMie CLI as part of the Agentic SDLC Capstone project.
 A small client-side task manager built with React and Vite in JavaScript. Add tasks, mark them completed, delete them with a confirmation, and filter by All, Active, or Completed. Newest tasks come first, and the layout works from 320 px phones up to desktop.
 
 ## Quick start

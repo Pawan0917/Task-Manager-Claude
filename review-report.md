@@ -4,9 +4,9 @@
 |---|---|
 | Document | review-report.md |
 | Version | 1.0 |
-| Status | Draft — pending Gate 5 human approval |
+| Status | Gate 5 approved (2026-12-10); see approval table. Changes made after that date are not covered by this approval. |
 | Date | 2026-12-10 |
-| Reviewed | Working tree (uncommitted): 28 files under `src` (14 JS/JSX files with 564 lines including the test setup, 7 CSS files with 332 lines, 7 test files with 753 lines), config files, and project documents |
+| Reviewed | Working tree (uncommitted at the time of review, 2026-12-10): 28 files under `src` (14 JS/JSX files with 564 lines including the test setup, 7 CSS files with 332 lines, 7 test files with 753 lines), config files, and project documents |
 | Compared against | requirements.md v1.0, architecture.md v1.1, design-review.md, impl-plan.md, verification-report.md |
 | Reviewer | The implementing AI agent (self-review). This is not an independent review, so Gate 5 is the independent check |
 
@@ -82,7 +82,7 @@ Status key: **Met** = implemented and verified; **Met, limited** = implemented, 
 | HITL-6 Reviewable artifacts with summaries and assumptions | Met | Each gate came with a summary, deviations, and open points |
 | HITL-7 Ask on ambiguity | Met | Asked about repository location (P1), dependency install, `.gitignore`, extra peer package, checkpoint placement |
 | HITL-8 No destructive action without approval | Met | The only deletions were my own scratch outputs (a stray `.vitest/` report folder and temporary browser processes) |
-| HITL-9 No commit, push, or PR unless requested | Met | `git log` shows no commits; no remote configured |
+| HITL-9 No commit, push, or PR unless requested | Met | At the 2026-12-10 review, `git log` showed no commits and no remote was configured. Later Git activity is not covered by this evidence |
 | HITL-10 Audit trail | Met | Approval tables in requirements, architecture, design review, impl-plan, and verification report; this report adds Gate 5 |
 | HITL-11 Changes to approved items re-submitted | Met | Requirements clarifications recorded at Gate 1; architecture changed only through design-review approval; plan split of Gate 4 approved at Gate 3 |
 
@@ -122,6 +122,7 @@ All were reported at the time. Items 1 to 6 were accepted at the gate named.
 | 6 | The plan named no versions; `npm install` resolved React 19, Vite 8, Vitest 5, and ESLint 10 (latest at install time, pinned by the lockfile) | Gate 4a |
 | 7 | Verification fixes V1 to V3: filter button sizing and wrapping in `FilterBar.css`, row wrapping in `TaskItem.css`, empty favicon link in `index.html` | Step 7 |
 | 8 | Component tests are not split per component (O1) | **Open: for Gate 5** |
+| 9 | **FR-4.3 wording deviation.** requirements.md FR-4.3 reads: `The dialog SHALL offer "Confirm" (delete) and "Cancel" actions`. The confirming button in `ConfirmDialog.jsx` is labelled "Delete", not "Confirm". Decision and rationale (Pawan): retain the "Delete" label because it clearly communicates the destructive action and preserves the existing functionality. Wording deviation only: behaviour (FR-4.4, AC-5, AC-6) is unchanged, and FR-4.3 in requirements.md is not amended. | Human decision, Pawan, 2026-12-25 (recorded here only; not in an approval table) |
 
 ## 6. Known Limitations
 
@@ -146,7 +147,7 @@ Recommendation made at Gate 5 (decisions are recorded in Section 8 and the appro
 2. **O5 and O6:** add an `engines` field and a short `README.md`. *Done.*
 3. **L6:** add the browser verification script under `scripts/`. *Done.*
 
-Gate 6 is the final review of `pr-description.md` and the exact list of files to stage. Nothing is committed, pushed, or opened as a pull request until you explicitly ask.
+Gate 6 is the final review of `pr-description.md` and the exact list of files to stage. As of 2026-12-10 nothing was committed, pushed, or opened as a pull request (the historical state, not the current repository), and none should be until you explicitly ask.
 
 ## 8. Gate 5 Resolutions and Changes After This Review
 
